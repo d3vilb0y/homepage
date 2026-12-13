@@ -58,6 +58,10 @@ The page wears the NSALABB brand (direction "Rack", shared by every nsalabb.se s
 - Section headings are `<h2>` with a small mono `.num` ("01", "02", "03") preceding the name. Anchors are `#about`, `#work`, `#interests`.
 - The site owner is **Ted Nordvall** (handle **d3vilb0y**), a cybersecurity engineer in Jönköping, Sweden, currently Product Specialist — Cybersecurity at Arrow ECS. Tone is terse, professional, lowercase-friendly. Keep it that way unless asked otherwise.
 
+## Security headers
+
+`public/_headers` gives every static file nosniff, HSTS, `X-Frame-Options: DENY` and a strict enforced CSP (scripts only `/starfield.js`, styles from the site and Google Fonts, fonts from `fonts.gstatic.com`, no framing). The `/unlock` response sets the same headers itself in `src/index.js`, with a per-response nonce on the pop-up's `<style>`. A new external origin (or an inline script or style) needs a matching change in both.
+
 ## Accessibility
 
 - Skip link (`.skip`) targets `#main`.

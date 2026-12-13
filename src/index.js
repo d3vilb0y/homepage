@@ -44,12 +44,14 @@ async function renderUnlocked(env, url) {
   const email = env.CONTACT_EMAIL || "";
   const phone = env.CONTACT_PHONE || "";
   const telHref = phone.replace(/[^+\d]/g, "");
+  // The pop-up's <style> carries a fresh nonce, so the page's CSP can stay strict (no 'unsafe-inline').
+  const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
 
   // A pop-up shown over the normal page — dimmed backdrop + centered card.
   // No client-side JS: the backdrop and the × are links back to "/", which
   // dismisses the reveal by navigating to the clean (locked) page.
   const style = `
-    <style id="reveal-style">
+    <style id="reveal-style" nonce="${nonce}">
       .reveal { position: fixed; inset: 0; z-index: 1000; display: flex;
         align-items: center; justify-content: center; padding: var(--gutter); }
       .reveal__backdrop { position: absolute; inset: 0; display: block;
@@ -106,6 +108,10 @@ async function renderUnlocked(env, url) {
       "cache-control": "no-store",
       "x-robots-tag": "noindex, nofollow",
       "referrer-policy": "no-referrer",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "strict-transport-security": "max-age=31536000",
+      "content-security-policy": `default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'nonce-${nonce}'; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
     },
   });
 }
