@@ -10,6 +10,7 @@ A simple static onepager served by a [Cloudflare Worker](https://developers.clou
   - `styles.css` — the page's styles, built on the NSALABB tokens
   - `starfield.js` — the NSALABB starfield (decorative, the only client JS)
   - `brand/` — the NSALABB brand kit, copied from d3vilb0y/servicerr `brand/`
+  - `robots.txt` and `.well-known/security.txt` — crawler rules and the security contact (renew its `Expires` date yearly)
 - `wrangler.toml` — Worker config (binds `./public` as static assets)
 - `package.json` — `dev` and `deploy` scripts via Wrangler v4
 

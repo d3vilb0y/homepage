@@ -1,6 +1,6 @@
 {
   "name": "homepage",
-  "version": "1.2.9",
+  "version": "1.3.0",
   "private": true,
   "description": "A simple static onepager served by a Cloudflare Worker.",
   "scripts": {
